@@ -2,6 +2,5 @@ node_modules
 server
 .git
 dist
-.env
 server/.env
 *.local

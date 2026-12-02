@@ -82,6 +82,11 @@ app.use(cors({
     credentials: true
 }));
 
+// Define health check endpoints
+app.get('/', (_req, res) => res.send('ok'))
+app.get('/health', (_req, res) => res.status(200).send('ok'));
+
+
 app.use((req, res, next) => {
     const key = req.header('x-app-key')
     if (key !== process.env.APP_ACCESS_KEY) {
@@ -93,6 +98,7 @@ app.use((req, res, next) => {
 app.use(express.urlencoded({ extended: true }));
 
 app.use(express.json());
+
 
 app.post("/analyze", async (req, res) => {
     const { address, notes } = req.body;

@@ -144,7 +144,7 @@ app.post("/analyze", async (req, res) => {
     const avgPricePerSqft = rankedComps.reduce((sum, c) => sum + c.pricePerSqft, 0) / rankedComps.length ;
     const impliedValue = Math.round(avgPricePerSqft * rentcastData.subjectProperty.squareFootage); // Get the implied value of the selected property by multiplying the average price per square foot of the top 5 comps by the square footage of the subject property
     const subject = rentcastData.subjectProperty;
-    const subjectFormatted = `${subject.formattedAddress}: ${subject.bedrooms} bedrooms, ${subject.bathrooms} bathrooms, square footage: ${subject.squareFootage}sqft, lot size: ${subject.lotSize}sqft, year built ${subject.yearBuilt}, last sold ${subject.lastSaleDate.slice(0, 10)} for $${subject.lastSalePrice.toLocaleString()}`
+    const subjectFormatted = `${subject.formattedAddress}: ${subject.bedrooms} bedrooms, ${subject.bathrooms} bathrooms, square footage: ${subject.squareFootage}sqft, lot size: ${subject.lotSize}sqft, year built ${subject.yearBuilt}, last sold ${subject.lastSaleDate?.slice(0, 10)} for $${subject.lastSalePrice.toLocaleString()}`
 
     const prompt = `You are an expert real estate analyst for the Bay Area.
         A RentCast AVM has estimated this property at ${rentcastData.price.toLocaleString()} 

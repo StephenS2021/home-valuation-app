@@ -2,10 +2,8 @@ import { useState, useEffect, useRef } from 'react'
 import './App.css'
 import { useApiIsLoaded } from '@vis.gl/react-google-maps'
 
-
 // Function to handle address autocomplete using Google Maps Places API
 // Takes onSelect from the props object, sets it to type (address: string), returns void
-
 function AddressAutocomplete({ onSelect }: { onSelect: (address: string) => void }) {
   const containerRef = useRef<HTMLDivElement>(null)
   const isLoaded = useApiIsLoaded()
@@ -46,11 +44,26 @@ function AddressAutocomplete({ onSelect }: { onSelect: (address: string) => void
 }
 
 
-
 function App() {
-  const [data, setData] = useState<any>(null)
+  
+  const [data, setData] = useState<any>(() => {
+    try{
+      const saved = localStorage.getItem("analysis")
+      if(saved === null){
+        return null
+      }
+      const initial = JSON.parse(saved)
+      return initial
+    }
+    catch(error){
+      console.error(`Failed to parse localStorage key`, error);
+      return null;
+    }
+
+  })
   const [address, setAddress] = useState<string>("")
   const [notes, setNotes] = useState<string>("")
+
 
   const handleSubmit = async () => {
     const fetchData = async () => {
@@ -100,6 +113,15 @@ function App() {
     low: 'bg-gray-100 text-gray-600',
   }
 
+  useEffect(() => {
+    if(data){
+      localStorage.setItem("analysis", JSON.stringify(data))
+    }else{
+      localStorage.removeItem("analysis")
+    }
+    
+  }, [data])
+
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4">
       <div className="max-w-2xl mx-auto flex flex-col gap-6">
@@ -136,6 +158,10 @@ function App() {
         {/* Analysis */}
         {analysis && (
           <>
+            <h2 className="text-lg font-semibold text-gray-900">
+              {data?.rentcastData?.subjectProperty?.formattedAddress ?? address}
+            </h2>
+
             {/* Summary */}
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
               <div className="flex items-center justify-between mb-4">

@@ -60,6 +60,16 @@ docker compose up --build
 
 This builds and starts both containers — frontend (served via nginx) on `http://localhost:5173`, backend on `http://localhost:3000`. The backend container reads its environment from `server/.env` via `env_file` in `docker-compose.yml`; the frontend's `VITE_API_URL` is baked in at build time via a build arg.
 
+## Deploying to AWS
+
+With Docker running and the AWS CLI signed in:
+
+```bash
+npm run deploy
+```
+
+This builds both images, pushes them over the tags ECS already uses, and restarts the services. The first run asks which ECS services to use and saves the answers in `deploy.local`, which is not committed. Use `npm run deploy api` or `npm run deploy frontend` for just one, and `npm run deploy setup` to change the answers.
+
 ## Scripts
 
 | Command | Where | Does |
@@ -67,5 +77,6 @@ This builds and starts both containers — frontend (served via nginx) on `http:
 | `npm run dev` | root | Start the Vite dev server |
 | `npm run build` | root | Typecheck and build the frontend |
 | `npm run lint` | root | Lint the frontend |
+| `npm run deploy` | root | Redeploy to AWS ECS |
 | `npm run dev` | `server/` | Start the API with `tsx watch` |
 | `npm run build` | `server/` | Compile the API to `dist/` |
